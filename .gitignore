@@ -1,0 +1,5 @@
+BetterMe_Guida_MVP.md
+# Configurazioni locali e credenziali
+.env
+.env.*
+!.env.example
