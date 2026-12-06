@@ -1,4 +1,4 @@
-[200~# BetterMe
+# BetterMe
 
 BetterMe è una piattaforma open source per monitorare la costanza nel tempo. Organizza i task quotidiani, registra l’umore e confronta i due andamenti per capire quanto spesso porti a termine ciò che hai pianificato e come ti senti in quelle giornate.
 
