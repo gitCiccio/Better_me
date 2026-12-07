@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.betterme.backend.dto.request.response.ErrorResponse;
+import com.betterme.backend.enumeration.LogEvent;
 
 @Slf4j
 @RestControllerAdvice
@@ -19,15 +20,13 @@ public class GlobalExceptionHandler {
         var path = exception.getStackTrace()[0].toString();
 
         if (status.is5xxServerError()) {
-            log.error("Errore lato server | status={} | tipo={}",
-                    status.value(), errorType, exception);
+            log.error(LogEvent.SERVER_ERROR.format(), status.value(), errorType, path, exception);
 
             return ResponseEntity.status(status)
                     .body(new ErrorResponse(errorType, "Errore interno del server.", path));
         }
 
-        log.info("Richiesta rifiutata | status={} | tipo={}",
-                status.value(), errorType);
+        log.info(LogEvent.REQUEST_REJECTED.format(), status.value(), errorType, path);
 
         return ResponseEntity.status(status)
                 .body(new ErrorResponse(errorType, exception.getMessage(), path));
